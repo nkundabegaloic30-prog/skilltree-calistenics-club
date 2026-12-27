@@ -1,23 +1,21 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import {ArrowRight, Play, Clock3, Dumbbell, Flame, Trophy, ChevronRight, Target, CalendarDays, ShieldCheck, Check, Zap, Sparkles} from 'lucide-react';
+import {useState} from 'react';
+import {useTraining} from '@/components/training/provider';
+import {PageHeading, TreeCard, SectionHeading} from '@/components/training/common';
+import {Onboarding} from '@/components/training/onboarding';
+import {disciplines,getRank,weeklyActivity} from '@/lib/training';
+import banner from '@/assets/training-banner.asset.json';
+export const Route=createFileRoute('/')({head:()=>({meta:[{title:'Overview · AWAKEN PC'},{name:'description',content:'Your personal calisthenics training space. Build skills, train with intention and track every step.'},{property:'og:title',content:'AWAKEN PC — Your training, evolved.'},{property:'og:description',content:'An account-free calisthenics progression experience.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Dashboard});
+function Dashboard(){const {data}=useTraining();const [onboard,setOnboard]=useState(false);const weekly=weeklyActivity(data.sessions);const weekSessions=data.sessions.filter(s=>new Date(s.date)>=new Date(Date.now()-7*86400000)).length;const workout=data.workouts[0];const rank=getRank(data.completed.length);const nextRank=data.completed.length<4?4:data.completed.length<8?8:data.completed.length<16?16:data.completed.length<24?24:28;return <>
+ <PageHeading eyebrow="YOUR JOURNEY STARTS HERE" title={`Let’s get stronger${data.name==='Athlete'?'':`, ${data.name}`}.`} description="A little progress, every day. This is your space to make it happen." action={<Link to="/workouts" className="btn-primary"><Play size={15} fill="currentColor"/>Start a workout</Link>}/>
+ <div className="dashboard-grid"><div className="dashboard-left"><section className="hero-banner"><img src={banner.url} alt="Athlete preparing to train beside gymnastic rings in a dark studio" fetchPriority="high"/><div className="hero-shade"/><div className="hero-content"><span className="hero-tag"><span/> BUILT, NOT GIVEN.</span><h2>Your next level.<br/><em>Starts with one rep.</em></h2><p>Follow your path. Master the fundamentals.<br/>Build strength that stays with you.</p><Link to="/skills" className="btn-primary">Explore skill trees<ArrowRight size={16}/></Link></div><span className="hero-bottom">BODYWEIGHT. LIMITLESS POSSIBILITIES.</span></section>
+ <div className="stat-grid"><div className="stat-card"><div><span>Skills mastered</span><Target size={17}/></div><strong>{data.completed.length}<small> / 28</small></strong><p><span className="positive">{data.completed.length? 'Every step earned':'Your first milestone awaits'}</span></p></div><div className="stat-card"><div><span>Workouts logged</span><Dumbbell size={17}/></div><strong>{data.sessions.length}</strong><p>{weekSessions} this week</p></div><div className="stat-card"><div><span>Training time</span><Clock3 size={17}/></div><strong>{Math.round(data.sessions.reduce((a,s)=>a+s.duration,0))}<small> min</small></strong><p>Time invested in yourself</p></div><div className="stat-card"><div><span>Current rank</span><Trophy size={17}/></div><strong className="rank-stat">{rank}</strong><p><span className="rank-dot"/> {data.completed.length?`${data.completed.length} skills earned`:'A new chapter begins'}</p></div></div>
+ <SectionHeading title="Find your path" to="/skills" label="All skill trees"/><div className="tree-grid">{disciplines.map(d=><TreeCard key={d} discipline={d}/>)}</div>
+ <div className="lower-grid"><section className="panel today-workout"><SectionHeading title="Your next session"/><div className="workout-heading"><span className="workout-symbol"><Dumbbell size={23}/></span><div><span className="eyebrow">BALANCED · BEGINNER FRIENDLY</span><h3>{workout?.name??'Build your first workout'}</h3></div></div><p>Build a solid base, one controlled rep at a time.</p><div className="workout-meta"><span><Clock3 size={14}/>~20 min</span><span><NetworkIcon/>{workout?.items.length??0} exercises</span><span><Flame size={14}/>At your pace</span></div><Link to={workout?'/session':'/workouts'} search={workout?{workout:workout.id}:{}} className="btn-primary">{workout?'Start this session':'Create a workout'}<Play size={14} fill="currentColor"/></Link><div className="mini-safety"><ShieldCheck size={13}/>Includes warm-up & cool-down guidance</div></section><section className="panel recent-panel"><SectionHeading title="Recent activity" to="/history"/>{data.sessions.length?data.sessions.slice(0,3).map(s=><Link to="/history" key={s.id} className="activity-row"><span className="activity-icon"><Check size={16}/></span><div><strong>{s.name}</strong><small>{new Date(s.date).toLocaleDateString('en-US',{month:'short',day:'numeric'})} · {s.duration} min</small></div><ChevronRight size={15}/></Link>):<div className="activity-empty"><span><ChartIcon/></span><h3>A fresh start looks good on you.</h3><p>Complete your first session and<br/>your journey will show up here.</p><Link to="/workouts">Let’s make it happen<ArrowRight size={14}/></Link></div>}</section></div>
+ </div><aside className="dashboard-right"><section className="panel rank-panel"><div className="section-heading"><h2>Your athlete rank</h2><Trophy size={16}/></div><div className="rank-emblem"><div><span>Ⅰ</span></div></div><span className="eyebrow">THE FOUNDATION</span><h3>{rank}</h3><p>Every great athlete starts somewhere.</p><div className="rank-progress-label"><span>Next rank</span><strong>{data.completed.length} / {nextRank} skills</strong></div><div className="thin-progress"><span style={{width:`${data.completed.length/nextRank*100}%`}}/></div><Link to="/achievements">Meet your milestones<ArrowRight size={14}/></Link></section>
+ <section className="panel weekly-panel"><SectionHeading title="This week"/><div className="weekly-total"><strong>{weekSessions}<small> sessions</small></strong><span><CalendarDays size={14}/> Last 7 days</span></div><div className="week-bars">{weekly.map((d,i)=><div key={i}><div className={`day-bar ${d.minutes?'has-training':''}`} style={{height:`${Math.max(6,Math.min(60,d.minutes))}px`}} title={`${d.minutes} minutes`}/><span>{d.label.slice(0,1)}</span><span className={`day-dot ${d.minutes?'trained':''}`}/></div>)}</div><div className="weekly-note"><span className="status-dot"/>Aim for 2–3 balanced sessions a week.</div></section>
+ <section className="coach-card"><span className="eyebrow"><Sparkles size={13}/> THE LONG GAME</span><h3>Consistency<br/>beats intensity.</h3><p>Show up. Start small. Rest well.<br/>You don’t need to do it all today.</p><Link to="/guide">Train smarter<ArrowUpIcon/></Link></section>
+ {!data.onboarded&&<button className="setup-card" onClick={()=>setOnboard(true)}><span className="setup-icon"><Zap size={19}/></span><span><strong>Make it your own</strong><small>Set up your athlete profile</small></span><ChevronRight size={17}/></button>}
+ </aside></div><Onboarding open={onboard} onOpenChange={setOnboard}/></>;}
+function NetworkIcon(){return <Dumbbell size={14}/>;}function ChartIcon(){return <CalendarDays size={24}/>;}function ArrowUpIcon(){return <ArrowRight size={14}/>;}
