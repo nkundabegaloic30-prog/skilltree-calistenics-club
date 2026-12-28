@@ -10,7 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AchievementsRouteImport } from './routes/achievements'
+import { Route as GuideRouteImport } from './routes/guide'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as SessionRouteImport } from './routes/session'
 import { Route as SkillsRouteImport } from './routes/skills'
+import { Route as WorkoutsRouteImport } from './routes/workouts'
 import { Route as SkillsIndexRouteImport } from './routes/skills.index'
 import { Route as SkillsSkillIdRouteImport } from './routes/skills.$skillId'
 
@@ -19,9 +25,39 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AchievementsRoute = AchievementsRouteImport.update({
+  id: '/achievements',
+  path: '/achievements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuideRoute = GuideRouteImport.update({
+  id: '/guide',
+  path: '/guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgressRoute = ProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SessionRoute = SessionRouteImport.update({
+  id: '/session',
+  path: '/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SkillsRoute = SkillsRouteImport.update({
   id: '/skills',
   path: '/skills',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkoutsRoute = WorkoutsRouteImport.update({
+  id: '/workouts',
+  path: '/workouts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SkillsIndexRoute = SkillsIndexRouteImport.update({
@@ -37,33 +73,87 @@ const SkillsSkillIdRoute = SkillsSkillIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/guide': typeof GuideRoute
+  '/history': typeof HistoryRoute
+  '/progress': typeof ProgressRoute
+  '/session': typeof SessionRoute
   '/skills': typeof SkillsRouteWithChildren
+  '/workouts': typeof WorkoutsRoute
   '/skills/$skillId': typeof SkillsSkillIdRoute
   '/skills/': typeof SkillsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/guide': typeof GuideRoute
+  '/history': typeof HistoryRoute
+  '/progress': typeof ProgressRoute
+  '/session': typeof SessionRoute
+  '/workouts': typeof WorkoutsRoute
   '/skills/$skillId': typeof SkillsSkillIdRoute
   '/skills': typeof SkillsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/guide': typeof GuideRoute
+  '/history': typeof HistoryRoute
+  '/progress': typeof ProgressRoute
+  '/session': typeof SessionRoute
   '/skills': typeof SkillsRouteWithChildren
+  '/workouts': typeof WorkoutsRoute
   '/skills/$skillId': typeof SkillsSkillIdRoute
   '/skills/': typeof SkillsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/skills' | '/skills/$skillId' | '/skills/'
+  fullPaths:
+    | '/'
+    | '/achievements'
+    | '/guide'
+    | '/history'
+    | '/progress'
+    | '/session'
+    | '/skills'
+    | '/workouts'
+    | '/skills/$skillId'
+    | '/skills/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/skills/$skillId' | '/skills'
-  id: '__root__' | '/' | '/skills' | '/skills/$skillId' | '/skills/'
+  to:
+    | '/'
+    | '/achievements'
+    | '/guide'
+    | '/history'
+    | '/progress'
+    | '/session'
+    | '/workouts'
+    | '/skills/$skillId'
+    | '/skills'
+  id:
+    | '__root__'
+    | '/'
+    | '/achievements'
+    | '/guide'
+    | '/history'
+    | '/progress'
+    | '/session'
+    | '/skills'
+    | '/workouts'
+    | '/skills/$skillId'
+    | '/skills/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AchievementsRoute: typeof AchievementsRoute
+  GuideRoute: typeof GuideRoute
+  HistoryRoute: typeof HistoryRoute
+  ProgressRoute: typeof ProgressRoute
+  SessionRoute: typeof SessionRoute
   SkillsRoute: typeof SkillsRouteWithChildren
+  WorkoutsRoute: typeof WorkoutsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,11 +165,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/achievements': {
+      id: '/achievements'
+      path: '/achievements'
+      fullPath: '/achievements'
+      preLoaderRoute: typeof AchievementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guide': {
+      id: '/guide'
+      path: '/guide'
+      fullPath: '/guide'
+      preLoaderRoute: typeof GuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/progress': {
+      id: '/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof ProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/session': {
+      id: '/session'
+      path: '/session'
+      fullPath: '/session'
+      preLoaderRoute: typeof SessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/skills': {
       id: '/skills'
       path: '/skills'
       fullPath: '/skills'
       preLoaderRoute: typeof SkillsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workouts': {
+      id: '/workouts'
+      path: '/workouts'
+      fullPath: '/workouts'
+      preLoaderRoute: typeof WorkoutsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/skills/': {
@@ -114,7 +246,13 @@ const SkillsRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AchievementsRoute: AchievementsRoute,
+  GuideRoute: GuideRoute,
+  HistoryRoute: HistoryRoute,
+  ProgressRoute: ProgressRoute,
+  SessionRoute: SessionRoute,
   SkillsRoute: SkillsRouteWithChildren,
+  WorkoutsRoute: WorkoutsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
